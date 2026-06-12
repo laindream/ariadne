@@ -1,12 +1,44 @@
-# 🪾 Fractal Loop
+# Ariadne
 
-**Recursive project management for Claude Code. State a goal — it figures out what to do next.**
+**Ariadne gives Claude Code a thread through complex work: start from a vague goal, recursively expand a predicate tree, and follow evidence to the next frontier.**
+
+[简体中文](./README.zh-CN.md)
 
 ![version](https://img.shields.io/badge/version-0.9.0-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 [Install](#install) · [How it works](#how) · [Skills](#skills) · [Full spec](./LAW.md) · [Theory](./THEORY.md)
 
-Fractal Loop is a Claude Code plugin that decomposes goals into verifiable predicates and always works on the riskiest unknown first. You state an objective. The agent picks the piece with the most uncertainty, works on it, then reassesses. When a path fails, it backs up and tries another. Same operation at every scale. Works on any project.
+## The metaphor
+
+Ariadne comes from Ariadne's thread: a way through the labyrinth that does not depend on memory alone, but leaves a path you can follow back.
+
+Complex projects are labyrinths too. Requirements shift, plans expire, hidden risks appear during execution, and an agent's chat context can disappear. Ariadne turns goals into verifiable predicates and writes each decision, evidence trail, and conclusion into a repo-local work graph. When the path gets lost, follow the thread back to the last proven point; when work resumes, continue from the frontier that the evidence points to.
+
+## The problem
+
+Claude Code is good at clear tasks, but complex work rarely begins as a complete checklist:
+
+- Goals start vague and need to become verifiable conditions.
+- The highest-risk unknowns should be probed before blindly executing a task list.
+- Each execution slice can change the next plan, so the graph must be reassessed continuously.
+- Long-running work must survive session loss without relying on chat history.
+- Completion cannot rest on an agent saying "done"; it needs a proof path, children, blockers, and evidence.
+
+Ariadne's core loop is:
+
+```text
+unknown -> predicate -> evidence -> reassess -> recursive frontier
+```
+
+Ariadne is not a standalone agent framework. It is a Claude Code plugin / skills / agents / scripts substrate that maintains a lazy-expanded, proof-gated work graph inside the existing repository.
+
+## Relationship to Fractal Loop
+
+Ariadne is a respectful continuation of [rmolines/fractal-loop](https://github.com/rmolines/fractal-loop). The original project introduced a clear recursive predicate primitive and implemented it as a Claude Code plugin; Ariadne builds on that foundation.
+
+Because the upstream project appears no longer actively maintained, Ariadne preserves its most valuable ideas — filesystem-as-state, predicate decomposition, human gates, and evidence-driven reassessment — while strengthening proof gates, risk-first selection, durable evidence receipts, and Ariadne's own product expression.
+
+During the migration, some commands, file names, and docs still use `fractal` / `Fractal Loop` naming.
 
 ## How
 
